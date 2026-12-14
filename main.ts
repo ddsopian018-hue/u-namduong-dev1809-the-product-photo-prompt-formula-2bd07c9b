@@ -1,33 +1,35 @@
-/* Product Photo Prompt Formula: material-aware slots (glass/metal/matte/dark), one filled steel-watch example, under 120 words total. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
 const formula = [
-  "FORMULA: Studio e-commerce photo of [PRODUCT],",
-  "[ANGLE], on [BACKGROUND], lit by [LIGHTING],",
-  "surface handling:",
-  "if glass, add 'soft edge glow,",
-  "no harsh reflections';",
-  "if polished metal, add 'clean gradient reflections,",
-  "brushed highlights';",
-  "if matte, add 'even diffuse light,",
-  "true color, no shine';",
-  "if dark/black, add 'rim light separation,",
-  "lifted shadows, visible texture';",
-  "then add 'sharp focus on [KEY DETAIL],",
-  "realistic scale beside [PROP],",
-  "shadow, color-accurate, no text, no watermark,",
-  "premium catalog quality.'",
+  "FORMULA swap-only [PRODUCT:name+color]+[MATERIAL]-branch; rest locked:",
+  "centered hero, seamless matte-white sweep, soft shadow;",
+  "eye-level 3/4-front, 15° down, label-to-camera;",
+  "85mm f/8 ISO100 tack-sharp;",
+  "large softbox 45° camera-left-above, white fill-card right,",
+  "rim-light behind-right;",
+  "photorealistic e-commerce, true-color, neutral white-balance,",
+  "label sharp/unmirrored; 1:1, fills 75% frame.",
+  "GLASS: polarizer+backlight-through-liquid,",
+  "no blown highlights hiding label.",
+  "POLISHED-METAL: black-cards both sides,",
+  "one long strip-highlight, no mirror-glare/fingerprints.",
+  "MATTE: raking side-light, texture visible, no sheen.",
+  "DARK: lifted exposure, rim separates edges.",
+  "NEGATIVE: hands/props/added-or-warped text/logo/clutter/blur.",
 ].join(" ");
+
 const example = [
-  "EXAMPLE: Studio e-commerce photo of",
-  "a steel chronograph watch, three-quarter angle,",
-  "on matte white background, lit by soft window light,",
-  "clean gradient reflections on polished steel,",
-  "brushed highlights, sharp focus on dial and crown,",
-  "beside a coin for scale, shadow, color-accurate,",
-  "premium catalog quality.",
+  "EXAMPLE stainless-steel chronograph watch, black dial,",
+  "polished-metal branch, same locked setup:",
+  "centered hero, soft shadow, black-cards both sides,",
+  "one strip-highlight tracing case,",
+  "zero mirror-glare/fingerprints, brushed bracelet-links distinct,",
+  "dial-text legible, true-color, 1:1, fills 75% frame.",
 ].join(" ");
-const text = formula + "\n" + example;
+
+/* Material-aware branches lock every photographic decision; only product and material swap. */
+const text = formula + "\n" + example + "\n";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+writeFileSync(join(outDir, "entry.txt"), text);
